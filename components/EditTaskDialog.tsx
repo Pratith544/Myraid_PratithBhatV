@@ -123,9 +123,9 @@ export default function EditTaskDialog({
           </div>
           <div className="space-y-2">
             <Label htmlFor="status">Status</Label>
-            <Select value={formData.status} onValueChange={handleStatusChange}>
+            <Select value={formData.status || 'TODO'} onValueChange={handleStatusChange}>
               <SelectTrigger>
-                <SelectValue />
+                <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="TODO">To Do</SelectItem>
