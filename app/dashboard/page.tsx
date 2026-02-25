@@ -154,9 +154,9 @@ export default function Dashboard() {
                 }}
               />
               <Select
-                value={statusFilter}
+                value={statusFilter || 'all'}
                 onValueChange={(value) => {
-                  setStatusFilter(value as TaskStatus | '');
+                  setStatusFilter(value === 'all' ? '' : (value as TaskStatus));
                   setPage(1);
                 }}
               >
@@ -164,7 +164,7 @@ export default function Dashboard() {
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Statuses</SelectItem>
+                  <SelectItem value="all">All Statuses</SelectItem>
                   <SelectItem value="TODO">To Do</SelectItem>
                   <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
                   <SelectItem value="DONE">Done</SelectItem>
