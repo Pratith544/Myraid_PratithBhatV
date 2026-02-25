@@ -51,7 +51,7 @@ export default function EditTaskDialog({
       setFormData({
         title: task.title,
         description: task.description,
-        status: task.status,
+        status: (task.status && ['TODO', 'IN_PROGRESS', 'DONE'].includes(task.status)) ? task.status : 'TODO',
       });
     }
   }, [open, task]);
